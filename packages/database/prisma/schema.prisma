@@ -1,0 +1,374 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN_MASTER
+  GESTOR
+  ANALISTA
+  QA
+}
+
+enum ActiveStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum InstitutionStatus {
+  ACTIVE
+  INACTIVE
+  OBSERVATION
+}
+
+enum Segment {
+  PF
+  PJ
+  BOTH
+}
+
+enum ModuleStatus {
+  ACTIVE
+  INACTIVE
+  HOMOLOGATION
+}
+
+enum TestType {
+  MONITORAMENTO
+  RETESTE
+  COMUM
+  TESTE_ASSISTIDO
+}
+
+enum TestRequestStatus {
+  DRAFT
+  ASSIGNED
+  IN_PROGRESS
+  SUBMITTED_FOR_VALIDATION
+  IN_VALIDATION
+  APPROVED
+  REJECTED
+  ADJUSTMENT_REQUESTED
+  REDIRECTED
+  BLOCKED
+  CANCELED
+}
+
+enum TestResult {
+  OK
+  NOK
+  DCR
+  EMPTY
+}
+
+enum FailureStep {
+  REDIRECT
+  LOGIN
+  CONSENT
+  PAYMENT_CONFIRMATION
+  RETURN_TO_FVP
+  BRAND_UNEXPECTED_BEHAVIOR
+  OTHER
+}
+
+enum Platform {
+  ANDROID
+  IOS
+  WEB
+  OTHER
+}
+
+enum ReviewStatus {
+  APPROVED
+  REJECTED
+  ADJUSTMENT_REQUESTED
+}
+
+enum BalanceLockStatus {
+  ACTIVE
+  EXPIRED
+  MANUALLY_RELEASED
+}
+
+enum ImportBatchStatus {
+  PREVIEWED
+  IMPORTED
+  FAILED
+}
+
+model User {
+  id              String             @id @default(cuid())
+  name            String
+  email           String             @unique
+  passwordHash    String
+  role            UserRole
+  status          ActiveStatus       @default(ACTIVE)
+  onboardingCompleted Boolean        @default(false)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  qaAccounts      QaAccount[]
+  assignedTests   TestRequest[]      @relation("AssignedQa")
+  createdTests    TestRequest[]      @relation("CreatedBy")
+  executions      TestExecution[]
+  reviews         ValidationReview[]
+  evidenceFiles   EvidenceFile[]
+  balanceLocks    BalanceLock[]
+  schedules        TestSchedule[]
+  notifications    Notification[]
+  auditLogs       AuditLog[]
+  importBatches   SpreadsheetImportBatch[]
+  assignedByTests  TestRequest[]      @relation("AssignedBy")
+}
+
+model FinancialInstitution {
+  id                    String              @id @default(cuid())
+  name                  String
+  segment               Segment
+  alias                 String
+  authorizationServerId String
+  status                InstitutionStatus   @default(ACTIVE)
+  notes                 String?
+  createdAt             DateTime            @default(now())
+  updatedAt             DateTime            @updatedAt
+  qaAccounts            QaAccount[]
+  testRequests          TestRequest[]
+  balanceLocks          BalanceLock[]
+}
+
+model QaAccount {
+  id                         String               @id @default(cuid())
+  userId                     String
+  financialInstitutionId     String
+  accountType                Segment
+  status                     ActiveStatus         @default(ACTIVE)
+  canSendPix                 Boolean              @default(false)
+  canReceivePix              Boolean              @default(false)
+  canUseForSweeping          Boolean              @default(false)
+  canUseForPaymentTests      Boolean              @default(false)
+  canUseForZeroBalanceTests  Boolean              @default(false)
+  devicePlatform             Platform             @default(OTHER)
+  notes                      String?
+  lastConfirmedAt            DateTime?
+  createdAt                  DateTime             @default(now())
+  updatedAt                  DateTime             @updatedAt
+  user                       User                 @relation(fields: [userId], references: [id])
+  financialInstitution       FinancialInstitution @relation(fields: [financialInstitutionId], references: [id])
+
+  @@unique([userId, financialInstitutionId, accountType])
+}
+
+model TestPlan {
+  id          String       @id @default(cuid())
+  name        String       @unique
+  description String?
+  status      ActiveStatus @default(ACTIVE)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  modules     TestModule[]
+  requests    TestRequest[]
+}
+
+model TestModule {
+  id          String       @id @default(cuid())
+  testPlanId  String
+  name        String
+  description String?
+  status      ModuleStatus @default(ACTIVE)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  testPlan    TestPlan     @relation(fields: [testPlanId], references: [id])
+  requests    TestRequest[]
+
+  @@unique([testPlanId, name])
+}
+
+model TestRule {
+  id                                  String        @id @default(cuid())
+  name                                String        @unique
+  description                         String?
+  requiresPositiveBalance             Boolean       @default(false)
+  requiresZeroBalance                 Boolean       @default(false)
+  requiresBalanceEvidence             Boolean       @default(false)
+  requiresAppVersionEvidence          Boolean       @default(false)
+  requiresErrorMessageEvidence        Boolean       @default(false)
+  requiresExternalSchedulingEvidence  Boolean       @default(false)
+  requiresLogEvidence                 Boolean       @default(false)
+  blocksConflictingBalanceTests       Boolean       @default(false)
+  blockingWindowHours                 Int?
+  allowedStatuses                     TestResult[]  @default([OK, NOK, DCR])
+  createdAt                           DateTime      @default(now())
+  updatedAt                           DateTime      @updatedAt
+  requests                            TestRequest[]
+}
+
+model TestRequest {
+  id                     String             @id @default(cuid())
+  testId                 String
+  financialInstitutionId String
+  testPlanId             String
+  testModuleId           String
+  assignedQaId           String?
+  assignedById           String?
+  createdById            String
+  type                   TestType
+  segment                Segment
+  ciclo                  String?
+  grupoTeste             String?
+  serviceDesk            String?
+  slaDueAt               DateTime
+  status                 TestRequestStatus  @default(DRAFT)
+  result                 TestResult         @default(EMPTY)
+  testRuleId             String
+  notes                  String?
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+  financialInstitution   FinancialInstitution @relation(fields: [financialInstitutionId], references: [id])
+  testPlan               TestPlan           @relation(fields: [testPlanId], references: [id])
+  testModule             TestModule         @relation(fields: [testModuleId], references: [id])
+  assignedQa             User?              @relation("AssignedQa", fields: [assignedQaId], references: [id])
+  assignedBy             User?              @relation("AssignedBy", fields: [assignedById], references: [id])
+  createdBy              User               @relation("CreatedBy", fields: [createdById], references: [id])
+  testRule               TestRule           @relation(fields: [testRuleId], references: [id])
+  executions             TestExecution[]
+  reviews                ValidationReview[]
+  balanceLocks           BalanceLock[]
+  schedules              TestSchedule[]
+
+  @@unique([testId, financialInstitutionId])
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model TestSchedule {
+  id              String      @id @default(cuid())
+  testRequestId   String
+  qaId            String
+  brandName       String
+  segment         Segment
+  testName        String
+  startDate       DateTime
+  endDate         DateTime
+  instructions    String
+  googleUrl       String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  testRequest     TestRequest @relation(fields: [testRequestId], references: [id])
+  qa              User        @relation(fields: [qaId], references: [id])
+
+  @@unique([testRequestId])
+}
+
+model TestExecution {
+  id                    String        @id @default(cuid())
+  testRequestId         String
+  qaId                  String
+  startedAt             DateTime?
+  finishedAt            DateTime?
+  result                TestResult
+  failureStep           FailureStep?
+  appVersion            String?
+  attempts              Int           @default(1)
+  attemptTestIds        String[]      @default([])
+  platform              Platform      @default(OTHER)
+  qaAnalysisText        String?
+  generatedEvidenceName String?
+  evidenceLink          String?
+  submittedAt           DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  testRequest           TestRequest   @relation(fields: [testRequestId], references: [id])
+  qa                    User          @relation(fields: [qaId], references: [id])
+  evidenceFiles         EvidenceFile[]
+  reviews               ValidationReview[]
+}
+
+model EvidenceFile {
+  id              String        @id @default(cuid())
+  testExecutionId String
+  fileName        String
+  filePath        String
+  mimeType        String
+  size            Int
+  uploadedById    String
+  createdAt       DateTime      @default(now())
+  testExecution   TestExecution @relation(fields: [testExecutionId], references: [id])
+  uploadedBy      User          @relation(fields: [uploadedById], references: [id])
+}
+
+model ValidationReview {
+  id                                  String       @id @default(cuid())
+  testRequestId                       String
+  testExecutionId                     String
+  analystId                           String
+  status                              ReviewStatus
+  technicalAnalysis                   String?
+  checkedTestIdMatches                Boolean      @default(false)
+  checkedBrandMatches                 Boolean      @default(false)
+  checkedAliasMatches                 Boolean      @default(false)
+  checkedAuthorizationServerMatches   Boolean      @default(false)
+  checkedQaMatches                    Boolean      @default(false)
+  checkedRequiredEvidence             Boolean      @default(false)
+  reviewedAt                          DateTime     @default(now())
+  createdAt                           DateTime     @default(now())
+  updatedAt                           DateTime     @updatedAt
+  testRequest                         TestRequest  @relation(fields: [testRequestId], references: [id])
+  testExecution                       TestExecution @relation(fields: [testExecutionId], references: [id])
+  analyst                             User         @relation(fields: [analystId], references: [id])
+}
+
+model BalanceLock {
+  id                     String               @id @default(cuid())
+  qaId                   String
+  financialInstitutionId String
+  sourceTestRequestId    String
+  lockReason             String
+  startsAt               DateTime             @default(now())
+  endsAt                 DateTime?
+  status                 BalanceLockStatus    @default(ACTIVE)
+  createdAt              DateTime             @default(now())
+  updatedAt              DateTime             @updatedAt
+  qa                     User                 @relation(fields: [qaId], references: [id])
+  financialInstitution   FinancialInstitution @relation(fields: [financialInstitutionId], references: [id])
+  sourceTestRequest      TestRequest          @relation(fields: [sourceTestRequestId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  entity    String
+  entityId  String
+  oldValue  Json?
+  newValue  Json?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model SpreadsheetImportBatch {
+  id                    String            @id @default(cuid())
+  status                ImportBatchStatus @default(PREVIEWED)
+  baseFileName          String
+  reexecutionFileName   String
+  config                Json
+  summary               Json
+  validRows             Json
+  inconsistencies       Json
+  importSummary         Json?
+  createdById           String
+  importedAt            DateTime?
+  createdAt             DateTime          @default(now())
+  updatedAt             DateTime          @updatedAt
+  createdBy             User              @relation(fields: [createdById], references: [id])
+}

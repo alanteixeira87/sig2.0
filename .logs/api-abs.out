@@ -1,0 +1,49 @@
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +49ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +8ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +10ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +115ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/me, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mInstitutionsController {/institutions}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/institutions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/institutions, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/institutions/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mQaAccountsController {/qa-accounts}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/qa-accounts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/qa-accounts, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/qa-accounts/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCatalogController {/catalog}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/catalog/plans, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/catalog/plans, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/catalog/modules, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/catalog/modules, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/catalog/rules, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/catalog/rules, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTestsController {/tests}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/tests, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/tests/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/tests, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/tests/:id/assign, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/tests/csv/preview, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/tests/csv/import, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mExecutionController {/execution}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/execution/:testRequestId/start, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/execution/:testRequestId/fvp-json, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/execution/:testRequestId/evidence-name, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/execution/analysis-template, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/execution/:testRequestId/submit, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mValidationController {/validation}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/validation/queue, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/validation/reviews, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDashboardController {/dashboard}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/dashboard, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuditController {/audit}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:01 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/audit, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 9632  - [39m20/06/2026, 12:31:02 [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +267ms[39m

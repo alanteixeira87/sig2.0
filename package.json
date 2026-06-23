@@ -1,0 +1,20 @@
+{
+  "name": "open-finance-test-platform",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @oftp/api & npm run dev -w @oftp/web",
+    "build": "npm run build -w @oftp/shared && npm run build -w @oftp/api && npm run build -w @oftp/web",
+    "test": "npm run test -w @oftp/api",
+    "db:migrate": "npm run prisma:migrate -w @oftp/database",
+    "db:seed": "npm run prisma:seed -w @oftp/database",
+    "db:generate": "npm run prisma:generate -w @oftp/database"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

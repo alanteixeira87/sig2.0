@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #eef3f5;
+  color: #172026;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #cbd5dc;
+  border-radius: 6px;
+  padding: 0.62rem 0.75rem;
+  background: white;
+  font-size: 0.9rem;
+}
+
+button {
+  border-radius: 6px;
+}

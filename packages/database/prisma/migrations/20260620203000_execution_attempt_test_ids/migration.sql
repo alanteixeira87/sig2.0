@@ -1,0 +1,2 @@
+ALTER TABLE "TestExecution"
+  ADD COLUMN "attemptTestIds" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[];
